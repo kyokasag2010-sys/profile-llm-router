@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "profile-llm-router"
+version = "0.1.0"
+description = "Rehearse and run per-task LLM fallback policies with a local HTTP router"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+dependencies = ["httpx>=0.28.1,<1", "starlette>=0.49.1,<2", "uvicorn>=0.34,<1"]
+
+[project.scripts]
+profile-router = "profile_router.__main__:main"
+
+[tool.setuptools]
+packages = ["profile_router"]
+
+[tool.ruff]
+line-length = 96

@@ -1,0 +1,3 @@
+include README.zh-CN.md CONTRIBUTING.md SECURITY.md
+include examples/routes.toml examples/smoke.py
+include tests/test_*.py

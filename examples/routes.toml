@@ -1,0 +1,22 @@
+# Illustrative model names. Replace these in your private routes.local.toml.
+[targets.fast]
+protocol = "chat"
+base_url = "https://primary.example.com/v1"
+model = "fast-model"
+key_env = "PRIMARY_API_KEY"
+timeout_s = 4
+
+[targets.backup]
+protocol = "gemini"
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+model = "your-gemini-model"
+key_env = "BACKUP_API_KEY"
+timeout_s = 8
+
+[profiles.summary]
+targets = ["fast", "backup"]
+budget_s = 10
+
+[profiles.internal]
+targets = ["fast"]
+budget_s = 5
